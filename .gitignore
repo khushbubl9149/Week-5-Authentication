@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+
+# VS Code
+.vscode/
+
+# Backup files
+*.bak
+
+# Log files
+*.log
+
+# Testing cache
+.pytest_cache/
+.coverage

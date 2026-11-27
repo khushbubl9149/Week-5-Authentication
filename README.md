@@ -1,58 +1,148 @@
-# Student Management REST API
+# Student Management API with JWT Authentication
 
-## About the Project
+## 1. About the Project
 
-This is a simple Student Management REST API developed using Python and FastAPI as part of my Week 4 learning task.
+This project is an improved version of my Week 4 Student Management REST API. In Week 4, I created a basic API using Python and FastAPI to manage student records.
 
-The main purpose of this project is to understand how REST APIs work and how to create different endpoints to manage student information. Users can view student records, search for a particular student, add new students, and delete existing records.
+In Week 5, I added an authentication system using JWT (JSON Web Token) to make the API more secure.
 
-FastAPI also provides automatic API documentation, which makes testing the API easy.
+The main purpose of this project is to understand how user authentication works in backend development and how to protect API endpoints from unauthorized access.
 
-## Technologies Used
+Now, users can register an account, log in with their username and password, receive an access token, and use that token to access protected endpoints.
 
-- Python
-- FastAPI
-- Uvicorn
-- Pydantic
-- Swagger UI
+## 2. Project Objectives
 
-## Features
+The main objectives of this project are:
 
-This project includes five API endpoints:
+- To understand the basics of authentication.
+- To implement user signup and login functionality.
+- To learn how JWT tokens work.
+- To store passwords in hashed form instead of plain text.
+- To generate and verify access tokens.
+- To protect API endpoints from unauthorized users.
+- To test authentication functionality using Swagger UI.
 
-| Method | Endpoint | Description |
+## 3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| FastAPI | Building REST API endpoints |
+| Uvicorn | Running the API server |
+| PyJWT | Generating and verifying JWT tokens |
+| Pydantic | Validating user and student data |
+| pwdlib | Secure password hashing |
+| Swagger UI | Testing API endpoints |
+
+## 4. What is JWT Authentication?
+
+JWT stands for JSON Web Token.
+
+It is a way to verify that a user is logged in and has permission to access certain parts of an application.
+
+For example, when a user logs in with the correct username and password, the API generates a JWT access token.
+
+The user sends this token when requesting protected information. The API checks whether the token is valid before allowing access.
+
+### How JWT Authentication Works
+
+1. A new user creates an account using the signup endpoint.
+2. The password is converted into a secure hash.
+3. The user logs in using their username and password.
+4. The API verifies the login details.
+5. If the details are correct, the API generates a JWT access token.
+6. The user sends the token to access protected endpoints.
+7. The API verifies the token and allows access if it is valid.
+
+## 5. Features of the Project
+
+### 1. User Signup
+
+Users can create a new account by providing a username and password.
+
+The password is stored in hashed form for better security.
+
+### 2. User Login
+
+Registered users can log in using their username and password.
+
+If the credentials are correct, the API returns a JWT access token.
+
+### 3. JWT Token Generation
+
+After successful login, the API generates an access token.
+
+This token is used to identify the logged-in user when accessing protected endpoints.
+
+### 4. Protected Endpoints
+
+Some API endpoints can only be accessed by authenticated users.
+
+If someone tries to access them without a valid token, the API returns a 401 Unauthorized error.
+
+### 5. User Profile
+
+The logged-in user can check their username through the `/users/me` endpoint.
+
+### 6. Student Management
+
+After authentication, users can:
+
+- View all student records.
+- Search for a student using their ID.
+- Add a new student.
+- Delete an existing student.
+
+## 6. API Endpoints
+
+The project contains the following endpoints:
+
+| HTTP Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | Displays a welcome message |
-| GET | `/students` | Retrieves all student records |
-| GET | `/students/{student_id}` | Retrieves a student by ID |
-| POST | `/students` | Adds a new student |
-| DELETE | `/students/{student_id}` | Deletes a student by ID |
+| POST | `/signup` | Registers a new user |
+| POST | `/login` | Logs in and generates a JWT token |
+| GET | `/users/me` | Displays the current user's profile |
+| GET | `/students` | Retrieves all students (protected) |
+| GET | `/students/{student_id}` | Retrieves a student by ID (protected) |
+| POST | `/students` | Adds a new student (protected) |
+| DELETE | `/students/{student_id}` | Deletes a student (protected) |
 
-## Project Structure
+## 7. Project Structure
 
 ```text
 Student_Management_API/
 │
 ├── .venv/
 │
-└── main.py
+├── main.py
+│
+└── main_week4_backup.py
 ```
 
-## How to Run the Project
+- `.venv`: Contains the Python virtual environment.
+- `main.py`: Contains the main application, authentication logic, and API endpoints.
+- `main_week4_backup.py`: Backup of the original Week 4 project.
+
+## 8. Installation and Setup
 
 Follow these steps to run the project on your computer.
 
-**Step 1: Clone or download the project**
+### Step 1: Open the project folder
 
-Open the project folder in VS Code or PowerShell.
+Open PowerShell and navigate to the project directory.
 
-**Step 2: Create a virtual environment**
+```powershell
+cd Student_Management_API
+```
 
-```bash
+### Step 2: Create a virtual environment
+
+```powershell
 python -m venv .venv
 ```
 
-**Step 3: Activate the virtual environment**
+### Step 3: Activate the virtual environment
 
 For Windows PowerShell:
 
@@ -60,42 +150,85 @@ For Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 ```
 
-**Step 4: Install the required packages**
+### Step 4: Install the required packages
 
-```bash
-python -m pip install fastapi uvicorn
+```powershell
+python -m pip install fastapi uvicorn PyJWT "pwdlib[argon2]" python-multipart
 ```
 
-**Step 5: Start the server**
+### Step 5: Run the application
 
-```bash
+```powershell
 python -m uvicorn main:app --reload
 ```
 
-The server will start at:
+The API server will start at:
 
-```text
-http://127.0.0.1:8000
+`http://127.0.0.1:8000`
+
+## 9. How to Test the Project
+
+FastAPI provides automatic interactive documentation using Swagger UI.
+
+Open this URL in your browser:
+
+`http://127.0.0.1:8000/docs`
+
+Follow these steps:
+
+**Step 1: Register a new user**
+
+Open POST `/signup` and enter:
+
+```json
+{
+    "username": "student1",
+    "password": "student123"
+}
 ```
 
-## API Documentation
+Execute the request. You should receive a successful registration message.
 
-FastAPI automatically generates interactive API documentation using Swagger UI.
+**Step 2: Login**
 
-Open the following URL in your browser:
+Open POST `/login`.
 
-```text
-http://127.0.0.1:8000/docs
-```
+Enter the username and password in the form.
 
-From this page, all five endpoints can be tested directly.
+After successful login, the API generates an access token.
 
-## Sample Student Data
+**Step 3: Authorize**
 
-The project starts with two sample student records:
+Click the Authorize button in Swagger UI and complete the login form. Swagger will use the returned access token for protected requests.
 
-- Rahul – Age: 21 – Course: Python
-- Priya – Age: 22 – Course: Data Science
+**Step 4: Test protected endpoints**
+
+Try these endpoints:
+
+- GET `/users/me`
+- GET `/students`
+- GET `/students/{student_id}`
+- POST `/students`
+- DELETE `/students/{student_id}`
+
+**Step 5: Test unauthorized access**
+
+Try accessing GET `/students` without authorization.
+
+The API should return:
+
+`401 Unauthorized`
+
+This confirms that the endpoint requires authentication.
+
+## 10. Sample Student Data
+
+The project initially contains two student records:
+
+| ID | Name | Age | Course |
+|---|---|---|---|
+| 1 | Rahul | 21 | Python |
+| 2 | Priya | 22 | Data Science |
 
 Example JSON for adding a new student:
 
@@ -107,27 +240,53 @@ Example JSON for adding a new student:
 }
 ```
 
-## What I Learned
+## 11. Challenges Faced During the Project
 
-While working on this project, I learned:
+While developing this project, I faced a few challenges:
 
-- Basics of REST APIs.
-- How GET, POST and DELETE methods work.
-- How to create API endpoints using FastAPI.
-- How to accept and validate JSON data using Pydantic.
-- How to handle errors using HTTPException.
-- How to run an API server using Uvicorn.
-- How to test APIs using Swagger UI.
+1. Understanding how JWT authentication works.
+2. Installing and configuring the required Python packages.
+3. Learning how to hash passwords securely.
+4. Generating and verifying JWT access tokens.
+5. Connecting authentication with protected API endpoints.
+6. Handling 401 Unauthorized errors during testing.
+7. Using Swagger UI to authorize and test protected endpoints.
 
-## Challenges Faced
+By solving these issues, I gained a better understanding of authentication and backend API development.
 
-Initially, I faced some difficulties setting up the Python environment and understanding how API endpoints work. I also learned how to pass JSON data, handle student IDs, and test different HTTP methods.
+## 12. What I Learned
 
-By working through these steps, I was able to understand the basic workflow of building and testing a REST API.
+After completing this project, I learned:
 
-## Conclusion
+- How user registration and login work.
+- How to implement JWT authentication using FastAPI.
+- How to hash passwords before storing them.
+- How to generate and verify JWT tokens.
+- How to protect API endpoints.
+- How to handle unauthorized requests.
+- How to test authentication using Swagger UI.
 
-This project helped me gain practical experience with FastAPI and REST API development. It was a good starting point for understanding backend development and how different applications communicate through APIs.
+## 13. Future Improvements
 
-**Project Status:** Completed  
-**Week:** 4 – Flask/FastAPI Basics
+In the future, I would like to improve this project by adding:
+
+- PostgreSQL database integration.
+- Permanent storage for users and student records.
+- Refresh token functionality.
+- User logout and token revocation.
+- Role-based authentication for admin and normal users.
+- Better error handling and validation.
+
+## 14. Conclusion
+
+This project helped me understand how authentication works in real-world backend applications.
+
+I started with a simple Student Management API and improved it by adding user registration, login functionality, JWT token generation, password hashing, and protected endpoints.
+
+It was a useful learning experience that improved my understanding of Python, FastAPI, REST APIs, and backend security.
+
+**Project Name:** Student Management API with JWT Authentication
+
+**Task:** Week 5 – Authentication
+
+**Status:** Completed
